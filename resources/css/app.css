@@ -1,0 +1,117 @@
+@import 'tailwindcss';
+@import './fonts.css';
+
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+@theme {
+    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Plus Jakarta Sans Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+    --color-navy-50: #eef3fa;
+    --color-navy-100: #d8e3f2;
+    --color-navy-200: #b3c8e4;
+    --color-navy-300: #7fa1cd;
+    --color-navy-400: #4a74ac;
+    --color-navy-500: #234f86;
+    --color-navy-600: #123c6e;
+    --color-navy-700: #0a2c55;
+    --color-navy-800: #082345;
+    --color-navy-900: #061a34;
+    --color-navy: #0a2c55;
+
+    --color-amber-brand: #f59e0b;
+    --color-amber-soft: #f2d58a;
+    --color-orange-brand: #ea580c;
+    --color-orange-dark: #c2410c;
+
+    --color-ink: #1e293b;
+    --color-mist: #f8fafc;
+
+    --shadow-card: 0 1px 2px rgb(10 44 85 / 0.06), 0 8px 24px -12px rgb(10 44 85 / 0.18);
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 5.5rem;
+    }
+
+    body {
+        @apply bg-white font-sans text-ink antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        @apply font-display text-navy tracking-tight;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-orange-brand;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+    }
+}
+
+@layer components {
+    .container-site {
+        @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+    }
+
+    .section {
+        @apply py-16 sm:py-20;
+    }
+
+    .eyebrow {
+        @apply font-display text-xs font-bold tracking-[0.14em] text-orange-dark uppercase;
+    }
+
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-base font-bold transition focus-visible:outline-2;
+    }
+
+    .btn-call {
+        @apply bg-amber-brand text-navy shadow-sm hover:bg-amber-400;
+    }
+
+    .btn-quote {
+        @apply bg-orange-dark text-white shadow-sm hover:bg-[#9a3412];
+    }
+
+    .btn-outline {
+        @apply border border-navy-200 bg-white text-navy hover:border-navy hover:bg-navy-50;
+    }
+
+    .card {
+        @apply rounded-2xl border border-slate-200/80 bg-white shadow-card;
+    }
+
+    .field {
+        @apply block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base text-ink placeholder:text-slate-400 focus:border-navy focus:ring-2 focus:ring-navy/20 focus:outline-none;
+    }
+
+    .prose-site p {
+        @apply mt-4 leading-relaxed text-slate-700;
+    }
+
+    .hero-pattern {
+        background-image:
+            radial-gradient(circle at 85% 10%, rgb(245 158 11 / 0.14), transparent 40%),
+            radial-gradient(circle at 5% 90%, rgb(10 44 85 / 0.08), transparent 45%),
+            linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    }
+
+    .ripples {
+        background-image: radial-gradient(circle at center, transparent 0 22%, rgb(255 255 255 / 0.05) 22.5% 23%, transparent 23.5% 40%, rgb(255 255 255 / 0.05) 40.5% 41%, transparent 41.5% 60%, rgb(255 255 255 / 0.05) 60.5% 61%, transparent 61.5%);
+    }
+}
