@@ -8,7 +8,7 @@ class PagesTest extends TestCase
 {
     public function test_static_pages_are_reachable(): void
     {
-        foreach (['/', '/services', '/zones-d-intervention', '/faq', '/contact', '/mentions-legales'] as $uri) {
+        foreach (['/', '/services', '/zones-d-intervention', '/a-propos', '/faq', '/contact', '/mentions-legales'] as $uri) {
             $this->get($uri)->assertOk();
         }
     }
@@ -77,6 +77,29 @@ class PagesTest extends TestCase
             ->assertSee('FAQPage', false);
     }
 
+    public function test_whatsapp_link_is_present_on_main_pages(): void
+    {
+        $url = config('site.whatsapp.url');
+
+        $this->assertStringStartsWith('https://wa.me/32492771728?text=', $url);
+
+        foreach (['/', '/contact', '/services'] as $uri) {
+            $this->get($uri)->assertOk()
+                ->assertSee('href="'.e($url).'"', false)
+                ->assertSee('data-track="whatsapp-float"', false);
+        }
+    }
+
+    public function test_about_page_content(): void
+    {
+        $this->get('/a-propos')
+            ->assertOk()
+            ->assertSee('<title>À propos : votre partenaire débouchage en Flandre | Débouchage en Flandre</title>', false)
+            ->assertSee('<link rel="canonical" href="'.url('/a-propos').'">', false)
+            ->assertSee('BreadcrumbList', false)
+            ->assertSee('href="'.route('about').'"', false);
+    }
+
     public function test_service_page_has_service_schema(): void
     {
         $this->get('/services/inspection-camera')
@@ -95,7 +118,7 @@ class PagesTest extends TestCase
 
         $locs = array_map(fn ($u) => (string) $u->loc, iterator_to_array($xml->url, false));
 
-        $expected = 5 + count(config('services_data.services')) + count(config('cities.cities'));
+        $expected = 6 + count(config('services_data.services')) + count(config('cities.cities'));
         $this->assertCount($expected, $locs);
         $this->assertContains(url('/zones-d-intervention/bruges'), $locs);
         $this->assertContains(url('/services/camion-pompe-curage'), $locs);
@@ -123,6 +146,12 @@ class PagesTest extends TestCase
         foreach (config('services_data.services') as $slug => $service) {
             $this->assertNotEmpty($service['faq'], $slug);
             $this->assertNotEmpty($service['icon']);
+            $this->assertNotEmpty($service['image_alt'] ?? null, "Alt manquant pour {$slug}");
+
+            foreach ([640, 1280] as $width) {
+                $this->assertFileExists(public_path("images/{$service['image']}-{$width}.webp"), "Image {$width}px manquante pour {$slug}");
+            }
+
             $this->assertStringContainsString('<path', view('components.icon', ['name' => $service['icon']])->render(), "Icône manquante pour {$slug}");
         }
     }

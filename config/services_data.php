@@ -17,6 +17,8 @@ return [
         'debouchage-wc-sanitaires' => [
             'name' => 'Débouchage WC & sanitaires',
             'icon' => 'toilet',
+            'image' => 'debouchage-wc-sanitaires',
+            'image_alt' => 'Plombier réparant le réservoir de chasse d’eau d’un WC',
             'short' => 'WC bouché, évier ou douche qui ne s’évacue plus : nous débouchons vite et proprement.',
             'meta_description' => 'Débouchage de WC, éviers, lavabos et douches en Flandre, 24h/24 et 7j/7. Intervention rapide, devis clair avant travaux.',
             'headline' => 'Débouchage de WC, éviers, lavabos et douches',
@@ -43,6 +45,8 @@ return [
         'inspection-camera' => [
             'name' => 'Inspection caméra',
             'icon' => 'camera',
+            'image' => 'inspection-camera-canalisation',
+            'image_alt' => 'Technicien inspectant une canalisation avec une caméra endoscopique',
             'short' => 'Caméra endoscopique pour localiser précisément la cause d’un blocage ou d’une fuite.',
             'meta_description' => 'Inspection par caméra endoscopique de canalisations et d’égouts en Flandre : diagnostic précis, localisation du défaut, devis clair.',
             'headline' => 'Inspection de canalisations par caméra endoscopique',
@@ -69,6 +73,8 @@ return [
         'hydrocurage-haute-pression' => [
             'name' => 'Hydrocurage haute pression',
             'icon' => 'hydro',
+            'image' => 'hydrocurage-haute-pression-egout',
+            'image_alt' => 'Technicien curant une évacuation avec un flexible haute pression raccordé au camion',
             'short' => 'Nettoyage des canalisations par jets d’eau haute pression pour éliminer graisses, calcaire et dépôts.',
             'meta_description' => 'Hydrocurage haute pression de canalisations et d’égouts en Flandre : élimination des dépôts, graisses et racines. Urgence 24h/24.',
             'headline' => 'Hydrocurage haute pression des canalisations',
@@ -95,6 +101,8 @@ return [
         'debouchage-egouts-canalisations' => [
             'name' => 'Égouts & canalisations',
             'icon' => 'sewer',
+            'image' => 'plombier-siphon-evier-canalisations',
+            'image_alt' => 'Plombier intervenant sur le siphon et les canalisations sous un évier',
             'short' => 'Débouchage de colonnes, de réseaux enterrés et de raccordements à l’égout principal.',
             'meta_description' => 'Débouchage d’égouts et de canalisations enterrées en Flandre, 24h/24 et 7j/7. Diagnostic, hydrocurage, devis clair avant travaux.',
             'headline' => 'Débouchage d’égouts et de canalisations enterrées',
@@ -121,6 +129,8 @@ return [
         'urgence-24-7' => [
             'name' => 'Urgence 24h/24 - 7j/7',
             'icon' => 'siren',
+            'image' => 'urgence-plombier-24h-domicile',
+            'image_alt' => 'Plombier arrivant au domicile avec sa caisse à outils pour une intervention d’urgence',
             'short' => 'Une équipe disponible nuit et jour, week-ends et jours fériés compris, partout en Flandre.',
             'meta_description' => 'Dépannage sanitaire urgent 24h/24 et 7j/7 en Flandre : débouchage, inondation, refoulement d’égout. Appelez, nous intervenons rapidement.',
             'headline' => 'Dépannage sanitaire d’urgence 24h/24 et 7j/7',
@@ -147,6 +157,8 @@ return [
         'camion-pompe-curage' => [
             'name' => 'Camion pompe & curage',
             'icon' => 'truck',
+            'image' => 'camion-pompe-aspiration-regard',
+            'image_alt' => 'Camion pompe raccordé par un flexible à un regard pour aspirer et curer',
             'short' => 'Camion pompe pour vidanger, aspirer et curer fosses, puisards et grosses canalisations.',
             'meta_description' => 'Camion pompe en Flandre : vidange de fosse, curage de puisard et de canalisations, aspiration de boues. Intervention rapide, devis clair.',
             'headline' => 'Camion pompe : aspiration, vidange et curage',
@@ -167,6 +179,35 @@ return [
             'faq' => [
                 ['q' => 'Le camion peut-il accéder à ma propriété ?', 'a' => 'Les flexibles permettent d’atteindre des regards situés à plusieurs dizaines de mètres du camion. Précisez l’accès lors de l’appel afin que nous préparions le bon équipement.'],
                 ['q' => 'Que devient ce qui est aspiré ?', 'a' => 'Les boues et eaux usées sont évacuées selon la réglementation en vigueur, vers un centre de traitement agréé.'],
+            ],
+        ],
+
+        'fosse-septique' => [
+            'name' => 'Fosse septique',
+            'icon' => 'septic',
+            'image' => 'vidange-fosse-septique-pompe',
+            'image_alt' => 'Pompe immergée dans le regard d’une fosse septique lors d’une vidange',
+            'short' => 'Vidange, nettoyage et contrôle de votre fosse septique, même en urgence ou en cas de débordement.',
+            'meta_description' => 'Vidange et entretien de fosse septique en Flandre : pompage, nettoyage, contrôle, débordement et odeurs. Intervention rapide 24h/24, devis clair.',
+            'headline' => 'Vidange et entretien de fosse septique',
+            'intro' => 'Une fosse septique qui sature provoque des odeurs, des sanitaires qui s’évacuent mal et, à terme, des débordements dans le jardin ou dans la maison. Nous la vidangeons, la nettoyons et contrôlons son état, en urgence comme en entretien régulier.',
+            'when' => [
+                'Fosse pleine ou arrivée à saturation',
+                'Odeurs désagréables autour de la fosse ou dans la maison',
+                'Sanitaires qui s’évacuent lentement ou qui remontent',
+                'Débordement dans le jardin ou au niveau du regard',
+                'Entretien régulier ou avant la vente d’un bien',
+            ],
+            'process' => [
+                'Repérage de la fosse et des regards, évaluation du volume à traiter.',
+                'Mise en place du camion et des flexibles avec protection des abords.',
+                'Pompage complet puis nettoyage des parois et contrôle visuel de l’état.',
+                'Évacuation conforme des boues et conseils d’entretien adaptés à votre installation.',
+            ],
+            'faq' => [
+                ['q' => 'À quelle fréquence faut-il vidanger une fosse septique ?', 'a' => 'Cela dépend de la taille de la fosse et du nombre d’occupants. Un contrôle régulier permet de déterminer le bon rythme et d’éviter la saturation.'],
+                ['q' => 'Comment savoir si ma fosse est pleine ?', 'a' => 'Odeurs persistantes, évacuations lentes, remontées d’eau ou zone humide près de la fosse sont les signes les plus courants. En cas de doute, appelez-nous pour un avis.'],
+                ['q' => 'Que devient le contenu pompé ?', 'a' => 'Les boues sont évacuées selon la réglementation en vigueur, vers un centre de traitement agréé.'],
             ],
         ],
 

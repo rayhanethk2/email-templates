@@ -64,16 +64,17 @@ class Schema
      */
     public static function service(array $service, string $url): array
     {
-        return [
+        return array_filter([
             '@context' => 'https://schema.org',
             '@type' => 'Service',
             'name' => $service['name'],
             'description' => $service['meta_description'],
             'serviceType' => $service['name'],
             'url' => $url,
+            'image' => isset($service['image']) ? asset("images/{$service['image']}-1280.webp") : null,
             'provider' => ['@id' => url('/').'#business'],
             'areaServed' => ['@type' => 'AdministrativeArea', 'name' => 'Flandre, Belgique'],
-        ];
+        ]);
     }
 
     /**

@@ -136,6 +136,22 @@ class SiteController extends Controller
         ]);
     }
 
+    public function about(): View
+    {
+        return view('pages.about', [
+            'seo' => [
+                'title' => 'À propos : votre partenaire débouchage en Flandre',
+                'description' => 'Découvrez Débouchage en Flandre : notre mission, nos engagements et notre façon de travailler pour un dépannage sanitaire rapide, 24h/24 et 7j/7, avec devis clair avant travaux.',
+                'canonical' => route('about'),
+            ],
+            'services' => $this->services(),
+            'schemas' => [Schema::localBusiness(), Schema::breadcrumbs([
+                ['Accueil', route('home')],
+                ['À propos', route('about')],
+            ])],
+        ]);
+    }
+
     public function faq(): View
     {
         $groups = config('services_data.faq');
@@ -216,7 +232,7 @@ class SiteController extends Controller
 
     public function sitemap(): Response
     {
-        $urls = collect([route('home'), route('services.index'), route('zones.index'), route('faq'), route('contact')])
+        $urls = collect([route('home'), route('services.index'), route('zones.index'), route('about'), route('faq'), route('contact')])
             ->merge(collect($this->services())->keys()->map(fn ($s) => route('services.show', $s)))
             ->merge(collect($this->cities())->keys()->map(fn ($s) => route('zones.show', $s)));
 

@@ -12,6 +12,12 @@
 <section class="section bg-white">
     <div class="container-site grid gap-12 lg:grid-cols-[1.4fr_0.6fr]">
         <div>
+            @if (! empty($service['image']))
+                <div class="mb-8 aspect-[3/2] overflow-hidden rounded-2xl bg-navy-50 shadow-card sm:aspect-[16/9]">
+                    <x-photo :name="$service['image']" :alt="$service['image_alt'] ?? $service['name']"
+                        sizes="(min-width: 1024px) 800px, 100vw" :lazy="false" />
+                </div>
+            @endif
             <div class="flex items-start gap-4">
                 <span class="inline-flex size-16 shrink-0 items-center justify-center rounded-2xl bg-navy text-amber-brand"><x-icon :name="$service['icon']" class="size-9" /></span>
                 <p class="text-lg leading-relaxed text-slate-700">{{ $service['intro'] }}</p>

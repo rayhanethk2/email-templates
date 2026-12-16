@@ -84,6 +84,10 @@
         @apply bg-amber-brand text-navy shadow-sm hover:bg-amber-400;
     }
 
+    .btn-whatsapp {
+        @apply bg-[#25D366] text-navy shadow-sm hover:bg-[#1fb857];
+    }
+
     .btn-quote {
         @apply bg-orange-dark text-white shadow-sm hover:bg-[#9a3412];
     }

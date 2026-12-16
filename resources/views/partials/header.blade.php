@@ -13,11 +13,11 @@
             <x-logo :light="true" />
         </a>
 
-        <nav class="hidden items-center gap-1 lg:flex" aria-label="Navigation principale">
+        <nav class="hidden items-center gap-1 xl:flex" aria-label="Navigation principale">
             @foreach ($nav as $item)
                 <a href="{{ route($item['route']) }}"
                    @if ($isActive($item['route'])) aria-current="page" @endif
-                   class="rounded-lg px-3 py-2 text-[0.9375rem] font-semibold transition hover:bg-white/10 {{ $isActive($item['route']) ? 'text-amber-brand' : 'text-white/90' }}">
+                   class="rounded-lg px-3 py-2 text-[0.9375rem] font-semibold whitespace-nowrap transition hover:bg-white/10 {{ $isActive($item['route']) ? 'text-amber-brand' : 'text-white/90' }}">
                     {{ $item['label'] }}
                 </a>
             @endforeach
@@ -36,7 +36,7 @@
                 <x-icon name="phone" class="size-5" />
             </a>
 
-            <button type="button" class="inline-flex size-11 items-center justify-center rounded-xl border border-white/25 lg:hidden"
+            <button type="button" class="inline-flex size-11 items-center justify-center rounded-xl border border-white/25 xl:hidden"
                     @click="open = !open" :aria-expanded="open.toString()" aria-controls="menu-mobile" aria-label="Menu">
                 <x-icon name="menu" class="size-6" x-show="!open" />
                 <x-icon name="close" class="size-6" x-show="open" x-cloak />
@@ -45,7 +45,7 @@
     </div>
 
     <nav id="menu-mobile" x-show="open" x-cloak x-transition.opacity.duration.150ms @click.outside="open = false"
-         class="border-t border-white/10 bg-navy-800 lg:hidden" aria-label="Navigation mobile">
+         class="border-t border-white/10 bg-navy-800 xl:hidden" aria-label="Navigation mobile">
         <div class="container-site flex flex-col gap-1 py-3">
             @foreach ($nav as $item)
                 <a href="{{ route($item['route']) }}" @click="open = false"

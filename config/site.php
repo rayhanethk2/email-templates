@@ -11,6 +11,9 @@
 |
 */
 
+$whatsappNumber = preg_replace('/\D+/', '', (string) env('SITE_WHATSAPP', '32492771728'));
+$whatsappMessage = 'Bonjour, j’ai besoin d’une intervention de débouchage.';
+
 return [
 
     'name' => 'Débouchage en Flandre',
@@ -18,14 +21,21 @@ return [
     'description' => 'Débouchage en Flandre : débouchage de WC, canalisations et égouts, inspection caméra, hydrocurage haute pression et camion pompe. Urgence 24h/24 et 7j/7, devis clair avant travaux.',
 
     'phone' => [
-        'display' => env('SITE_PHONE', '+32 400 00 00 00'),
-        'tel' => env('SITE_PHONE_TEL', '+32400000000'),
+        'display' => env('SITE_PHONE', '+32 492 77 17 28'),
+        'tel' => env('SITE_PHONE_TEL', '+32492771728'),
     ],
 
-    'email' => env('SITE_EMAIL', 'contact@debouchage-en-flandre.example'),
+    // Numéro WhatsApp au format international, chiffres uniquement (ex. 32492771728).
+    'whatsapp' => [
+        'number' => $whatsappNumber,
+        'message' => $whatsappMessage,
+        'url' => 'https://wa.me/'.$whatsappNumber.'?text='.rawurlencode($whatsappMessage),
+    ],
+
+    'email' => env('SITE_EMAIL', 'info@vlaamse-ontstopping.be'),
 
     'contact' => [
-        'mail_to' => env('CONTACT_MAIL_TO', 'contact@debouchage-en-flandre.example'),
+        'mail_to' => env('CONTACT_MAIL_TO', 'info@vlaamse-ontstopping.be'),
     ],
 
     'address' => [
@@ -62,6 +72,7 @@ return [
         ['label' => 'Accueil', 'route' => 'home'],
         ['label' => 'Services', 'route' => 'services.index'],
         ['label' => 'Zones d’intervention', 'route' => 'zones.index'],
+        ['label' => 'À propos', 'route' => 'about'],
         ['label' => 'FAQ', 'route' => 'faq'],
         ['label' => 'Contact', 'route' => 'contact'],
     ],

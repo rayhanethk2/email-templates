@@ -12,6 +12,8 @@ Route::controller(SiteController::class)->group(function () {
     Route::get('/zones-d-intervention', 'zones')->name('zones.index');
     Route::get('/zones-d-intervention/{slug}', 'zone')->name('zones.show');
 
+    Route::get('/a-propos', 'about')->name('about');
+
     Route::get('/faq', 'faq')->name('faq');
 
     Route::get('/contact', 'contact')->name('contact');

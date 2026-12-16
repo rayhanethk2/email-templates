@@ -143,6 +143,12 @@
                         <span><span class="block text-xs font-bold tracking-wide text-amber-soft uppercase">Appel d’urgence 24/7</span><span class="font-display text-xl font-extrabold">{{ $phone['display'] }}</span></span>
                     </a>
                 </li>
+                <li>
+                    <a href="{{ config('site.whatsapp.url') }}" target="_blank" rel="noopener" class="flex items-center gap-4 rounded-2xl bg-[#25D366] p-4 text-navy transition hover:bg-[#1fb857]">
+                        <span class="inline-flex size-12 items-center justify-center rounded-xl bg-navy text-white"><x-icon name="whatsapp" class="size-6" /></span>
+                        <span><span class="block text-xs font-bold tracking-wide uppercase">Écrivez-nous sur WhatsApp</span><span class="font-display text-xl font-extrabold">{{ $phone['display'] }}</span></span>
+                    </a>
+                </li>
                 <li class="flex items-center gap-4 px-1"><x-icon name="mail" class="size-6 text-navy" /><a href="mailto:{{ config('site.email') }}" class="font-semibold text-navy hover:underline">{{ config('site.email') }}</a></li>
                 <li class="flex items-center gap-4 px-1"><x-icon name="clock" class="size-6 text-navy" /><span>{{ config('site.hours.label') }} &middot; {{ config('site.hours.detail') }}</span></li>
                 <li class="flex items-center gap-4 px-1"><x-icon name="pin" class="size-6 text-navy" /><span>{{ config('site.address.label') }}</span></li>

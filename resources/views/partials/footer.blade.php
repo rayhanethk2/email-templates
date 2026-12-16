@@ -38,6 +38,7 @@
             <ul class="mt-4 space-y-3 text-sm">
                 <li class="flex gap-2"><x-icon name="clock" class="mt-0.5 size-5 shrink-0 text-amber-soft" /> {{ $site['hours']['label'] }} ({{ $site['hours']['detail'] }})</li>
                 <li class="flex gap-2"><x-icon name="pin" class="mt-0.5 size-5 shrink-0 text-amber-soft" /> {{ $site['address']['label'] }}</li>
+                <li class="flex gap-2"><x-icon name="whatsapp" class="mt-0.5 size-5 shrink-0 text-amber-soft" /> <a href="{{ $site['whatsapp']['url'] }}" target="_blank" rel="noopener" class="hover:text-amber-brand">WhatsApp : {{ $site['phone']['display'] }}</a></li>
                 <li class="flex gap-2"><x-icon name="mail" class="mt-0.5 size-5 shrink-0 text-amber-soft" /> <a href="mailto:{{ $site['email'] }}" class="break-all hover:text-amber-brand">{{ $site['email'] }}</a></li>
                 <li><a href="{{ route('contact') }}" class="font-semibold text-amber-soft hover:text-amber-brand">Demander un rappel &rarr;</a></li>
             </ul>
@@ -49,9 +50,7 @@
             <p>&copy; {{ date('Y') }} {{ $site['name'] }}. Tous droits réservés.</p>
             <ul class="flex gap-4">
                 <li><a href="{{ route('faq') }}" class="hover:text-amber-brand">FAQ</a></li>
-                <li><a href="{{ route('legal') }}" class="hover:text-amber-brand">Mentions légales</a></li>
-                <li><a href="{{ route('sitemap') }}" class="hover:text-amber-brand">Plan du site</a></li>
-            </ul>
+                <li><a href="{{ route('legal') }}" class="hover:text-amber-brand">Mentions légales</a></li>            </ul>
         </div>
     </div>
 </footer>

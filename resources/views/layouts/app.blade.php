@@ -44,5 +44,6 @@
 
     @include('partials.footer')
     @include('partials.call-bar')
+    @include('partials.whatsapp-float')
 </body>
 </html>
