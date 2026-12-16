@@ -63,6 +63,7 @@ return [
         'vat' => 'BE 0000.000.000',
         'registered_office' => 'À compléter (siège social)',
         'host' => 'À compléter (hébergeur)',
+        'updated' => 'décembre 2026',
     ],
 
     'topbar' => 'Urgence Débouchage 24h/24 & 7j/7 • Intervention rapide dans toute la Flandre • Devis clair avant travaux',

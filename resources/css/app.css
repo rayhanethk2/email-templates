@@ -108,6 +108,14 @@
         @apply mt-4 leading-relaxed text-slate-700;
     }
 
+    .prose-site ul {
+        @apply mt-4 space-y-1.5 leading-relaxed text-slate-700;
+    }
+
+    .prose-site a {
+        @apply font-semibold text-navy underline;
+    }
+
     .hero-pattern {
         background-image:
             radial-gradient(circle at 85% 10%, rgb(245 158 11 / 0.14), transparent 40%),
